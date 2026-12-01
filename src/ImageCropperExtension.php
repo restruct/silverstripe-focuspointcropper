@@ -36,6 +36,7 @@ class ImageCropperExtension
      * These options are fed directly to the js cropper (options: https://github.com/fengyuanchen/cropper/blob/v2.3.0/README.md#options)
      */
     private static $cropconfig = array(
+        # Optional settings a project may switch on in its own cropconfig (fixed ratio, no initial crop box)
         //'aspectRatio' => 1,
 //        'autoCrop' => false,
         'autoCropArea' => 1,
@@ -53,7 +54,6 @@ class ImageCropperExtension
 //        }
         // Core\Extension has no onBeforeWrite() to call (DataExtension had an empty one), so the
         // parent call is gone; this hook is a no-op until the @TODO above is resolved.
-//        parent::onBeforeWrite();
     }
 
     /**

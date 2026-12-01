@@ -1,7 +1,3 @@
-//import jQuery from 'jQuery';
-//import React from 'react';
-//import Injector from 'lib/Injector';
-// import registerComponents from './registerComponents';
 import Cropper from "cropperjs"
 
 const $ = jQuery;
@@ -26,30 +22,23 @@ const sscropper = {
     },
 
     configField: function(){
-        // return this.jQueryel.parents('.fieldgroup').find('input[name="CropData"]')
         return $(this.cropImgEl).parents('fieldset').find('input[name="CropperConfig"]');
     },
 
     dataField: function(){
-        // return this.jQueryel.parents('.fieldgroup').find('input[name="CropData"]')
-        // return $(this.cropImgEl).parents('fieldset').find('input[name="CropData"]');
         return document.getElementById("Form_fileEditForm_CropData");
     },
 
     baseConfig: {
-        // aspectRatio: 16 / 9,
-        // autoCrop: false,
         autoCropArea: 1,
         movable: false,
         rotatable: false,
         scalable: false,
         zoomable: false,
-        // modal: false,
         dragMode: 'none',
         guides: false,
         highlight: false,
         background: false,
-        // cropBoxMovable: false,
         // Override CropperJS defaults to match FocusPointField's preview dimensions
         minContainerWidth: 0,
         minContainerHeight: 0,
@@ -106,7 +95,6 @@ const sscropper = {
         // Cropend callback (called when crop area has changed)
         mergedConfig.cropend = function () {
             // {"x":78,"y":0,"width":267,"height":267,"rotate":0,"scaleX":1,"scaleY":1}
-            // let cropData = this.cropper.getData();
             let cropData = this.cropper.getData(true); // get rounded data
 
             // {originalWidth: 216, originalHeight: 144, previewWidth: 400, previewHeight: 267}
@@ -139,13 +127,6 @@ const sscropper = {
         // @TODO: Crop (eg drag) event, once per dragged pixel -> sync focuspoint overlay to stay at same position
         mergedConfig.cropmove = function (event) {
             self.syncFocusPickerOverlay();
-
-            // let fpPicker = $('.focuspoint-picker__gradient');
-            // fpPicker.css('left', parseFloat(fpPicker.css('left')) - event.detail.originalEvent.movementX);
-            // fpPicker.css('top', parseFloat(fpPicker.css('top')) - event.detail.originalEvent.movementY);
-            // console.log(fpPicker.css('top'));
-            // console.log(event.detail.originalEvent.movementY);
-            // console.log(parseFloat(fpPicker.css('top')) - event.detail.originalEvent.movementY);
         };
 
         //
@@ -159,7 +140,6 @@ const sscropper = {
 // SimplerSilverstripe: DOMNodesInserted & DOMNodesRemoved
 document.addEventListener('DOMNodesInserted', (event) => {
     // INIT CROPPERJS
-    // console.log('INIT croppper');
     const image = document.querySelector('#Form_fileEditForm_FocusPoint_Holder .focuspoint-picker__image');
     if(image){
         sscropper.init(image);
