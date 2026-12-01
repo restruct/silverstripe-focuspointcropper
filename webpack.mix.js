@@ -1,6 +1,7 @@
 const mix = require('laravel-mix');
 
 mix.setPublicPath('client/dist');
+// Off here (shortcodable sets it): the switch to flip if the SCSS gains a relative url() that needs rewriting
 // mix.setResourceRoot('../');
 
 mix.sass('client/src/styles/sscropper.scss', 'styles');
