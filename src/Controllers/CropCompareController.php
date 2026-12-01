@@ -14,8 +14,6 @@ use SilverStripe\Security\Security;
 // ArrayData/ArrayList are no longer imported: they moved namespace in Silverstripe 6
 // (View\ArrayData -> Model\ArrayData, ORM\ArrayList -> Model\List\ArrayList) with no alias left
 // behind, so the class names are resolved per major - see arrayDataClass()/arrayListClass().
-//use SilverStripe\View\ArrayData;
-//use SilverStripe\ORM\ArrayList;
 
 /**
  * Development controller to test crop functionality.
@@ -49,7 +47,6 @@ class CropCompareController extends Controller
         // does not authorise either. So in live mode anyone who can see one dev link (e.g. holding
         // BUILDTASK_CAN_RUN) reached this page - whose ?install/?remove write to and archive from
         // the asset store. Core dev controllers guard themselves the same way (TaskRunner::canInit()).
-//        // Security handled by DevelopmentAdmin middleware (CSRF protection, auth)
         if (!$this->canInit()) {
             Security::permissionFailure($this);
         }
@@ -256,7 +253,6 @@ class CropCompareController extends Controller
         # Was the fallback for a site without svg-images, but an .svg cannot be stored there
         # ("Extension 'svg' is not allowed") and the whole install failed (#6). The SVG sample is
         # now only installed when svgSamplesSupported(), which implies SVGImage exists.
-//        $svgClass = class_exists(SVGImage::class) ? SVGImage::class : Image::class;
         $svgClass = SVGImage::class;
 
         // FocusPoint at pixel (125, 55) on 200x150 image - inside crop area
@@ -336,7 +332,6 @@ class CropCompareController extends Controller
     protected function testImagesInstalled(): bool
     {
         # The SVG sample only counts where it can be installed at all (#6)
-//        return $this->getBundledTestSVG() !== null && $this->getBundledTestPNG() !== null;
         return $this->getBundledTestPNG() !== null
             && (!$this->svgSamplesSupported() || $this->getBundledTestSVG() !== null);
     }

@@ -40,9 +40,6 @@ class PublishCropDataTask
     // $description a static, so these untyped redeclarations were a fatal "must be compatible"
     // error there, on class load - and the class manifest loads every class on a flush.
     // The title is now assigned in the constructor, the description served by getDescription().
-//    protected $title = 'Hydrate Live images missing crop data';
-//
-//    protected $description = 'Run this task to update live versions of images which are missing CropData';
 
     public $chunksize = 100;
 
@@ -76,7 +73,6 @@ class PublishCropDataTask
                         ]);
 
             $result['found'] = $images->count();
-//            print("Found {$images->count()} images to publish/hydrate<br><br>");
             $writeln("Found {$result['found']} images to publish/hydrate");
 
             if($images->count()){
@@ -87,7 +83,6 @@ class PublishCropDataTask
                     if($count > $this->chunksize){
                         // Was die(): that ends the whole PHP process, which on Silverstripe 6
                         // also skips sake's exit code and the task runner's closing output.
-//                        die("Did {$this->chunksize} items... (please reload to process next chunk)");
                         $result['more'] = true;
                         $writeln("Did {$this->chunksize} items... (please run again to process next chunk)");
                         return $result;
@@ -110,7 +105,6 @@ class PublishCropDataTask
             }
         }
 
-//        print('ALL DONE!!!');
         $writeln('ALL DONE!!!');
 
         return $result;

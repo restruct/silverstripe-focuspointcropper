@@ -12,7 +12,6 @@ use SilverStripe\Core\Extension;
 // Was SilverStripe\ORM\DataExtension: deprecated in Silverstripe 5.3 and removed in 6, where
 // loading this class fataled the whole application on the next flush. Core\Extension carries
 // $db and the other config statics on both majors.
-//use SilverStripe\ORM\DataExtension;
 
 /**
  * ImageCropper extension
@@ -92,8 +91,6 @@ class ImageCropperExtension
         }
         if(abs($offsetHorizontal)) {
             // offset crop
-//            $newOriginalX = $cropData->originalX + $offsetHorizontal;
-//            $cropData->originalX = ($offsetHorizontal < 0 ? max(0, $newOriginalX) : min($width, $newOriginalX));
             $cropData->originalX += $offsetHorizontal;
             // subtract any negative margin from the right side instead
             if($cropData->originalX < 0){
@@ -279,7 +276,6 @@ class ImageCropperExtension
         if ($this->owner->hasMethod('applyCropData') && $this->owner->CropData) {
             $croppedSVG = $this->owner->applyCropData($this->owner->CropData);
             if ($croppedSVG) {
-//                return $croppedSVG;
                 # The cropped SVG needs the focus point moved into its frame too, exactly as the
                 # raster variant below (#11). Without it the variant kept a copy of the original's
                 # focus point without a size, and svg-images' Focus* methods fell back to a centre
@@ -308,7 +304,6 @@ class ImageCropperExtension
                 // interface takes four arguments and PHP ignores the extra ones. The coordinates
                 // are cast because CropData is JSON and a non-integer value would raise a
                 // float-to-int deprecation on 6.
-//                return $backend->crop($cropData->originalY, $cropData->originalX, $cropData->originalWidth, $cropData->originalHeight);
                 return $backend->crop(
                     (int) round($cropData->originalY),
                     (int) round($cropData->originalX),
@@ -356,25 +351,16 @@ class ImageCropperExtension
         // and the focus point collapsed onto the crop's top-left corner.
         $imageWidth = $this->owner->FocusPoint ? $this->owner->FocusPoint->getWidth() : $this->owner->getWidth();
         $imageHeight = $this->owner->FocusPoint ? $this->owner->FocusPoint->getHeight() : $this->owner->getHeight();
-//            $FPX_orig_abs = $FPX_orig_relZeroBased * $this->owner->FocusPointWidth; // eg at 100 of 200 width cropped from X 60 to 110px width (right offset 170, right margin 30)
         $FPX_orig_abs = $FPX_orig_relZeroBased * $imageWidth; // eg at 100 of 200 width cropped from X 60 to 110px width (right offset 170, right margin 30)
         $FPX_new_abs = $FPX_orig_abs - $cropData->originalX; // eg 100 (orig x) - 60 (left crop offset) = 40
         $FPX_new_relZeroBased = 1 / $cropData->originalWidth * $FPX_new_abs;
         $FPX_new_rel = $FPX_new_relZeroBased * 2 - 1;
 
         $FPY_orig_relZeroBased = ($this->owner->FocusPointY + 1) / 2;
-//            $FPY_orig_abs = $FPY_orig_relZeroBased * $this->owner->FocusPointHeight;
         $FPY_orig_abs = $FPY_orig_relZeroBased * $imageHeight;
         $FPY_new_abs = $FPY_orig_abs - $cropData->originalY;
         $FPY_new_relZeroBased = 1 / $cropData->originalHeight * $FPY_new_abs;
         $FPY_new_rel = $FPY_new_relZeroBased * 2 - 1;
-//var_dump("this->owner->FocusPointY: {$this->owner->FocusPointY}");
-//var_dump("FPY_orig_relZeroBased = (this->owner->FocusPointY:{$this->owner->FocusPointY} + 1) / 2 = $FPY_orig_relZeroBased");
-//var_dump("FPY_orig_abs = FPY_orig_relZeroBased * this->owner->FocusPointHeight:{$this->owner->FocusPointHeight} = $FPY_orig_abs");
-//var_dump("FPY_new_abs = FPY_orig_abs:$FPY_orig_abs - cropData->originalY:{$cropData->originalY} = $FPY_new_abs");
-//var_dump("FPY_new_relZeroBased = 1 / cropData->originalHeight:{$cropData->originalHeight} * FPY_new_abs:$FPY_new_abs = $FPY_new_relZeroBased");
-//var_dump("FPY_new_rel = FPY_new_relZeroBased:$FPY_new_relZeroBased * 2 - 1 = $FPY_new_rel");
-//die();
 
         # A focus point outside the crop region maps beyond the cropped frame (eg Y 1.37), so
         # clamp it to the frame's edge (#4). focuspoint clamps the offset when it renders, so the
