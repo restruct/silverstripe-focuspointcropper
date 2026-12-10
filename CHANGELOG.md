@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **Front-end build moved from laravel-mix (webpack) to Vite**, which clears the build tooling's
+  security advisories (laravel-mix 6 pulled in webpack-dev-server 4 and other packages with
+  advisories that have no fix on that line; none of them shipped in `client/dist`). The output files
+  keep their names and paths and behave the same; their minified content differs (another minifier).
+  Cropper.js (still 1.5.11) is now bundled from its ES-module build, and its licence notice is kept
+  inside `sscropper.js`, so `client/dist/js/sscropper.js.LICENSE.txt` and the unused
+  `client/dist/mix-manifest.json` are gone. The unused `smartcrop` dependency (nothing imported it)
+  was dropped. Only matters if you rebuild the assets: see README "Building the front-end assets".
+
 ## 3.0.4 (2026-11-02)
 
 ### Fixed
