@@ -202,6 +202,22 @@ The tool:
 - [restruct/silverstripe-svg-images](https://github.com/restruct/silverstripe-svg-images) - Optional. Enables SVG support, including the crop region on SVGs
 - [restruct/silverstripe-simpler](https://github.com/restruct/silverstripe-simpler) - Required. Provides the `DOMNodesInserted` event the cropper script initialises on
 
+## Building the front-end assets
+
+The built files in `client/dist` are committed, so installing the module needs no Node tooling. To
+change the cropper's script or styles, edit `client/src` and rebuild with [Vite](https://vite.dev)
+(Node `^20.19` or `>=22.12`):
+
+```bash
+yarn install
+yarn build    # minified, what gets committed
+yarn dev      # unminified, with inline source maps
+yarn watch    # as dev, rebuilding on every change
+```
+
+`build-assets.mjs` holds the build configuration. The output names (`client/dist/js/sscropper.js`,
+`client/dist/styles/sscropper.css`) are fixed, because `_config/config.yml` loads them by path.
+
 ## Running the tests
 
 The suite needs a booted Silverstripe project. Install the module into one through a path
