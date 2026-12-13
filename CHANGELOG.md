@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.0.6 (2026-12-13)
+
+### Fixed
+
+- **PHP 8.5: no more `imagedestroy()` deprecation from `/dev/crop-compare`.** `imagedestroy()` has
+  had no effect since PHP 8.0 and is deprecated in PHP 8.5; the call is commented out (the module
+  requires PHP ^8.1). The same was done for two such calls in the test helpers and two in the
+  browser-test fixtures, and CI now has PHP 8.5 legs on Silverstripe 6 (with and without
+  svg-images) that fail on any PHP deprecation.
+
 ## 3.0.5 (2026-12-10)
 
 ### Changed

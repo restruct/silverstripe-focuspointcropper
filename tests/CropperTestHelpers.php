@@ -71,7 +71,8 @@ trait CropperTestHelpers
         ob_start();
         imagepng($img);
         $content = ob_get_clean();
-        imagedestroy($img);
+        # imagedestroy() is a no-op since PHP 8.0 (a GdImage object is freed when it goes out of scope) and deprecated in PHP 8.5.
+        // imagedestroy($img);
 
         $image = Image::create();
         $image->setFromString($content, 'croppertest/' . $name);
@@ -112,7 +113,8 @@ trait CropperTestHelpers
     {
         $gd = imagecreatefromstring($image->getString());
         $rgb = imagecolorat($gd, $x, $y);
-        imagedestroy($gd);
+        # imagedestroy() is a no-op since PHP 8.0 (a GdImage object is freed when it goes out of scope) and deprecated in PHP 8.5.
+        // imagedestroy($gd);
 
         return [($rgb >> 16) & 0xFF, ($rgb >> 8) & 0xFF, $rgb & 0xFF];
     }

@@ -137,7 +137,8 @@ class FpcShowcase extends DataObject
         ob_start();
         imagepng($gd);
         $bytes = (string) ob_get_clean();
-        imagedestroy($gd);
+        # imagedestroy() is a no-op since PHP 8.0 (a GdImage object is freed when it goes out of scope) and deprecated in PHP 8.5.
+        // imagedestroy($gd);
         return $bytes;
     }
 
